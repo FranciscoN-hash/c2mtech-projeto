@@ -1,9 +1,15 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap');
-
+/* Antryon - Identificacao: estilos globais, Tailwind e efeitos visuais. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Esconde o cursor nativo — só aplicado via JS quando o dispositivo tem
+   ponteiro fino (mouse/trackpad), então nunca afeta telas de toque. */
+.cursor-none-desktop,
+.cursor-none-desktop * {
+  cursor: none;
+}
 
 
 
@@ -16,7 +22,7 @@ body {
 }
 
 ::selection {
-  background: rgba(0, 183, 255, 0.35);
+  background: rgba(106, 183, 255, 0.38);
 }
 
 /* Glassmorphism base card, reused across sections */
@@ -46,8 +52,29 @@ body {
   transform: translateY(0);
 }
 
+.scroll-reveal {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  opacity: 0;
+  transform: perspective(1100px) translate3d(0, 58px, -70px) rotateX(9deg)
+    rotateY(var(--scroll-tilt, 0deg)) scale(0.96);
+  transition:
+    opacity 0.75s ease var(--scroll-delay, 0ms),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--scroll-delay, 0ms);
+}
+
+.scroll-reveal.scroll-is-visible {
+  opacity: 1;
+  transform: perspective(1100px) translate3d(0, 0, 0) rotateX(0) rotateY(0) scale(1);
+}
+
+section {
+  position: relative;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  .reveal,
+  .scroll-reveal {
     transition: none;
     opacity: 1;
     transform: none;

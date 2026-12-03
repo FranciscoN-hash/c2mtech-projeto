@@ -1,43 +1,59 @@
-import Hero3D from "./Hero3D";
+// Antryon - Identificacao: secao principal de apresentacao e chamadas para acao.
+import { lazy, Suspense } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
+import MagneticButton from './MagneticButton';
+import { whatsappLink } from '../data';
+
+const Hero3D = lazy(() => import('./Hero3D'));
 
 export default function Hero() {
   return (
-    <div className="relative w-full min-h-screen bg-[#070a13] text-white overflow-hidden font-sans select-none">
-      
-      {/* Instância do Elemento 3D de Fundo */}
-      <Hero3D />
+    <div id="top" className="relative w-full min-h-screen bg-[#07182F] text-white overflow-hidden font-sans">
+      {/* Fundo da marca Antryon usado diretamente no hero */}
+      <div className="absolute inset-0">
+        <img
+          src="/antryon/wallpaper-desktop.png"
+          alt=""
+          aria-hidden="true"
+          className="h-full w-full object-cover object-center opacity-55"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#07182F] via-[#07182F]/90 to-[#07182F]/25" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_50%,rgba(106,183,255,0.18),transparent_34%)]" />
+        <Suspense fallback={null}>
+          <Hero3D />
+        </Suspense>
+      </div>
 
       {/* Conteúdo de Texto e Conversão */}
       <div className="relative z-10 w-full min-h-screen flex flex-col justify-center">
         <main className="w-full max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between px-6 sm:px-12 md:px-16 py-24">
-          
+
           {/* Alinhamento de UI Premium (Esquerda) */}
-          <div className="w-full md:w-7/12 flex flex-col text-left pr-0 md:pr-12">
-            
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#38bdf8]/[0.06] border border-[#38bdf8]/[0.15] w-fit mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8] animate-pulse" />
-              <span className="text-[#38bdf8] text-xs font-semibold tracking-wider uppercase">
-                Estúdio de Engenharia Digital
-              </span>
-            </div>
-            
+          <motion.div
+            initial={{ opacity: 0, x: -40 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            className="w-full md:w-7/12 flex flex-col text-left pr-0 md:pr-12"
+          >
+
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white mb-6 leading-[1.08]">
-              Construímos <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-300 to-[#38bdf8]">
-                ecossistemas de
+              Seu próximo cliente <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-300 to-neon">
+                pode estar a um clique
               </span> <br />
-              alta performance.
+              de você.
             </h1>
-            
+
             <p className="text-base sm:text-lg text-gray-400 font-normal leading-relaxed mb-8 max-w-xl">
-              De plataformas corporativas a experiências imersivas sob medida. Desenvolvemos interfaces sofisticadas que convertem visitantes em clientes fiéis.
+              Criamos sites e sistemas sob medida para apresentar melhor sua empresa, atrair oportunidades e transformar visitas em novos negócios.
             </p>
 
-            {/* Tags de Expertise */}
+            {/* Principais serviços e benefícios */}
             <div className="flex flex-wrap gap-2 mb-10">
-              {["React & Next.js", "Three.js / WebGL", "UI/UX Avançado", "SEO Otimizado", "Performance Máxima"].map((tag, idx) => (
-                <span 
-                  key={idx} 
+              {["Sites profissionais", "Sistemas sob medida", "Experiência mobile", "SEO técnico", "Alta performance"].map((tag, idx) => (
+                <span
+                  key={idx}
                   className="px-3.5 py-1.5 rounded-md bg-white/[0.02] border border-white/[0.05] text-xs font-medium text-gray-400"
                 >
                   {tag}
@@ -45,25 +61,42 @@ export default function Hero() {
               ))}
             </div>
 
-            {/* Chamadas para Ação */}
+            {/* Chamadas para Ação — agora funcionais, reaproveitando o MagneticButton do design system */}
             <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-              <button className="px-7 py-3.5 rounded-lg bg-[#38bdf8] text-black font-bold shadow-[0_4px_20px_rgba(56,189,248,0.25)] hover:bg-[#0ea5e9] hover:scale-[1.01] transition-all duration-200 flex items-center justify-center gap-2 text-sm pointer-events-auto">
+              <MagneticButton
+                href={whatsappLink('Olá! Quero iniciar um projeto com a Antryon.')}
+                variant="neon"
+                className="px-7 py-3.5 text-sm pointer-events-auto"
+              >
                 Iniciar um Projeto
-                <svg className="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </button>
-              
-              <button className="px-7 py-3.5 rounded-lg bg-white/[0.03] border border-white/[0.08] text-white font-semibold text-sm hover:bg-white/[0.06] transition-all duration-200 flex items-center justify-center gap-2 pointer-events-auto">
+                <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+              </MagneticButton>
+
+              <MagneticButton
+                href="#portfolio"
+                variant="ghost"
+                className="px-7 py-3.5 text-sm pointer-events-auto"
+              >
                 Conhecer Portfólio
-              </button>
+              </MagneticButton>
             </div>
 
-          </div>
+          </motion.div>
 
-          {/* Spacer Inteligente para Preservar o Visual do Orbe 3D na Direita */}
-          <div className="w-full md:w-5/12 h-48 md:h-auto pointer-events-none" />
-          
+          {/* Marca Antryon em destaque no lado direito */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.82, rotateY: -18 }}
+            animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+            transition={{ duration: 1.1, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            className="relative w-full md:w-5/12 h-64 md:h-[520px] flex items-center justify-center"
+          >
+            <div className="absolute h-[78%] w-[78%] rounded-full bg-neon/10 blur-3xl" />
+            <div className="absolute bottom-8 right-8 z-20 hidden md:block text-right">
+              <p className="text-xs tracking-[0.35em] text-neon/80">IDENTIDADE DIGITAL</p>
+              <p className="mt-1 text-sm text-white/55">Estratégia / Design / Tecnologia</p>
+            </div>
+          </motion.div>
+
         </main>
       </div>
 

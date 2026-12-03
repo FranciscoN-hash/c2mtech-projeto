@@ -1,5 +1,5 @@
 {
-  "name": "c2mtech-site",
+  "name": "antryon-site",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "lint": "eslint src --ext ts,tsx"
+    "lint": "eslint src"
   },
   "dependencies": {
     "@react-three/drei": "^9.122.0",

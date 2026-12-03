@@ -43,3 +43,4 @@ export function useCountUp<T extends HTMLElement>(target: number, duration = 160
 
   return { ref, value };
 }
+// Antryon - Identificacao: hook para animar contadores numericos.

@@ -4,7 +4,7 @@ import { motion, useMotionValue, useSpring } from 'framer-motion';
 interface MagneticButtonProps {
   href: string;
   children: ReactNode;
-  variant?: 'neon' | 'whats';
+  variant?: 'neon' | 'whats' | 'ghost';
   className?: string;
 }
 
@@ -42,7 +42,9 @@ export default function MagneticButton({
   const styles =
     variant === 'whats'
       ? 'bg-whats text-white shadow-[0_0_30px_rgba(37,211,102,0.35)] hover:shadow-[0_0_45px_rgba(37,211,102,0.55)]'
-      : 'bg-neon text-ink shadow-neon hover:shadow-[0_0_45px_rgba(0,183,255,0.55)]';
+      : variant === 'ghost'
+      ? 'bg-white/[0.03] border border-white/[0.08] text-white hover:bg-white/[0.06]'
+      : 'bg-neon text-ink shadow-neon hover:shadow-[0_0_45px_rgba(106,183,255,0.55)]';
 
   return (
     <motion.a
@@ -59,3 +61,4 @@ export default function MagneticButton({
     </motion.a>
   );
 }
+// Antryon - Identificacao: botao reutilizavel com efeito magnetico.

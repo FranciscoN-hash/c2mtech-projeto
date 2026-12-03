@@ -1,4 +1,4 @@
-# C2MTECH — Landing Page
+# Antryon — Landing Page
 
 Projeto Vite + React + TypeScript + Tailwind CSS, com cena 3D em React Three Fiber (lazy-loaded), GSAP/Framer Motion para microinterações e todos os arquivos separados por responsabilidade.
 

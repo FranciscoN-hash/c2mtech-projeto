@@ -35,3 +35,4 @@ export function useReveal<T extends HTMLElement>(threshold = 0.15) {
 
   return ref;
 }
+// Antryon - Identificacao: hook para revelar elementos durante a rolagem.

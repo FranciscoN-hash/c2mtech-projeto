@@ -1,7 +1,10 @@
-export const WHATSAPP_NUMBER = '+55 (31)97351-5365';
+// Número mantido só com dígitos (código do país + DDD + número).
+// wa.me exige esse formato: sem +, espaços, parênteses ou hífen.
+export const WHATSAPP_NUMBER = '5531973515365';
 
 export function whatsappLink(message: string) {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  const numeroSanitizado = WHATSAPP_NUMBER.replace(/\D/g, '');
+  return `https://wa.me/${numeroSanitizado}?text=${encodeURIComponent(message)}`;
 }
 
 export const NAV_LINKS = [
@@ -79,21 +82,45 @@ export const SOLUTIONS = [
   },
 ];
 
-export const PORTFOLIO = [
+// Antryon - Identificacao: dados centralizados de conteudo e configuracoes.
+export interface ProjetoPortfolio {
+  id: number;
+  title: string;
+  category: string;
+  description: string;
+  tags: string[];
+  mockupUrl: string;
+}
+
+// Fonte única do portfólio — Portfolio.tsx consome este array.
+// (antes havia uma cópia duplicada e divergente direto no componente)
+export const PORTFOLIO: ProjetoPortfolio[] = [
   {
+    id: 1,
     title: 'Clínica Odontológica Sorriso+',
-    description: 'Site institucional com agendamento integrado ao WhatsApp.',
-    device: 'notebook' as const,
+    category: 'Health & Medical',
+    description:
+      'Plataforma médica com ecossistema de agendamento em tempo real sincronizado e otimização de conversão via WhatsApp.',
+    tags: ['React', 'UI/UX', 'API Integration'],
+    mockupUrl: '/img/img1.jpg',
   },
   {
-    title: "JHON'S LANCHES",
-    description: 'Landing page de delivery com cardápio digital e CTAs diretos.',
-    device: 'tablet' as const,
+    id: 2,
+    title: "Jhon's Lanches",
+    category: 'E-Commerce / Delivery',
+    description:
+      'Cardápio digital progressivo integrado com gerenciador de pedidos automatizado e infraestrutura serverless de alta velocidade.',
+    tags: ['Next.js', 'Tailwind', 'Live Cart'],
+    mockupUrl: '/img/img2.jpg',
   },
   {
-    title: "Advogado",
-    description: "Plataforma de consultoria jurídica online com sistema de agendamento, gestão de documentos e área segura para clientes.",
-    device: 'smartphone' as const,
+    id: 3,
+    title: 'Baberflow Barbershop',
+    category: 'Beleza & Estética',
+    description:
+      'Plataforma completa para barbearia premium, com agendamento online, catálogo de produtos e painel de gestão com métricas de faturamento em tempo real.',
+    tags: ['React', 'Dashboard', 'Agendamento'],
+    mockupUrl: '/img/img3.jpg',
   },
 ];
 
@@ -128,7 +155,7 @@ export const TESTIMONIALS = [
 ];
 
 export const FOUNDER = {
-  name: 'C2MTECH',
+  name: 'Antryon',
   bio:
     'Nascemos para resolver um problema simples: pequenas e médias empresas não deveriam ter que escolher entre um site bonito e um site que vende. Unimos engenharia de software, design e estratégia de conversão em um único processo — pensado para negócios que querem crescer de verdade na internet.',
 };

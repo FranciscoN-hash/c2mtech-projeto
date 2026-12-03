@@ -4,10 +4,10 @@ export default {
   theme: {
     extend: {
       colors: {
-        graphite: '#1A1A1A',
-        ink: '#0B0B0B',
-        neon: '#00B7FF',
-        gold: '#FFC93C',
+        graphite: '#10233F',
+        ink: '#07182F',
+        neon: '#6AB7FF',
+        gold: '#BBD9F5',
         whats: '#25D366',
       },
       fontFamily: {

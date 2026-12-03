@@ -1,6 +1,7 @@
 import * as Icons from 'lucide-react';
 import { useReveal } from '../hooks/useReveal';
 import { SOLUTIONS, whatsappLink } from '../data';
+import ParticleBackground from './ParticleBackground';
 
 function SolutionCard({
   title,
@@ -37,17 +38,22 @@ function SolutionCard({
 
 export default function Solutions() {
   return (
-    <section id="solucoes" className="mx-auto max-w-6xl px-6 py-24">
-      <span className="section-eyebrow">O que fazemos</span>
-      <h2 className="section-heading mt-3 max-w-xl">
-        Soluções completas para o seu negócio vender mais.
-      </h2>
+    <section id="solucoes" className="relative overflow-hidden py-24">
+      <ParticleBackground colorRgb="0, 183, 255" density={28} />
 
-      <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {SOLUTIONS.map((s) => (
-          <SolutionCard key={s.title} {...s} />
-        ))}
+      <div className="relative z-10 mx-auto max-w-6xl px-6">
+        <span className="section-eyebrow">O que fazemos</span>
+        <h2 className="section-heading mt-3 max-w-xl">
+          Soluções completas para o seu negócio vender mais.
+        </h2>
+
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {SOLUTIONS.map((s) => (
+            <SolutionCard key={s.title} {...s} />
+          ))}
+        </div>
       </div>
     </section>
   );
 }
+// Antryon - Identificacao: secao de solucoes digitais oferecidas.

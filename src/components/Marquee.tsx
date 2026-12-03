@@ -20,3 +20,4 @@ export default function Marquee() {
     </div>
   );
 }
+// Antryon - Identificacao: faixa animada de mensagens e tecnologias.

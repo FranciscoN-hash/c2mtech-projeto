@@ -1,6 +1,7 @@
 import { Star } from 'lucide-react';
 import { useReveal } from '../hooks/useReveal';
 import { TESTIMONIALS } from '../data';
+import ParticleBackground from './ParticleBackground';
 
 function TestimonialCard({ name, role, quote, rating }: (typeof TESTIMONIALS)[number]) {
   const ref = useReveal<HTMLDivElement>();
@@ -18,7 +19,7 @@ function TestimonialCard({ name, role, quote, rating }: (typeof TESTIMONIALS)[nu
         </div>
         <div>
           <p className="text-sm font-semibold">{name}</p>
-          <p className="text-xs text-white/40">{role}</p>
+          <p className="text-xs text-white/60">{role}</p>
         </div>
       </div>
     </div>
@@ -27,15 +28,20 @@ function TestimonialCard({ name, role, quote, rating }: (typeof TESTIMONIALS)[nu
 
 export default function Testimonials() {
   return (
-    <section id="depoimentos" className="mx-auto max-w-6xl px-6 py-24">
-      <span className="section-eyebrow">Depoimentos</span>
-      <h2 className="section-heading mt-3 max-w-xl">Quem confiou, aprovou.</h2>
+    <section id="depoimentos" className="relative overflow-hidden py-24">
+      <ParticleBackground colorRgb="255, 201, 60" density={26} />
 
-      <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
-        {TESTIMONIALS.map((t) => (
-          <TestimonialCard key={t.name} {...t} />
-        ))}
+      <div className="relative z-10 mx-auto max-w-6xl px-6">
+        <span className="section-eyebrow">Depoimentos</span>
+        <h2 className="section-heading mt-3 max-w-xl">Quem confiou, aprovou.</h2>
+
+        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {TESTIMONIALS.map((t) => (
+            <TestimonialCard key={t.name} {...t} />
+          ))}
+        </div>
       </div>
     </section>
   );
 }
+// Antryon - Identificacao: secao de depoimentos de clientes.

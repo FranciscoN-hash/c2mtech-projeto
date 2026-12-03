@@ -1,5 +1,6 @@
 import { useCountUp } from '../hooks/useCountUp';
 import { STATS } from '../data';
+import ParticleBackground from './ParticleBackground';
 
 function Stat({ value, suffix, label }: (typeof STATS)[number]) {
   const { ref, value: current } = useCountUp<HTMLDivElement>(value);
@@ -16,8 +17,10 @@ function Stat({ value, suffix, label }: (typeof STATS)[number]) {
 
 export default function Stats() {
   return (
-    <section className="border-y border-white/5 bg-graphite/40 py-16">
-      <div className="mx-auto grid max-w-5xl grid-cols-2 gap-10 px-6 md:grid-cols-4">
+    <section className="relative overflow-hidden border-y border-white/5 bg-graphite/40 py-16">
+      <ParticleBackground colorRgb="255, 201, 60" density={22} />
+
+      <div className="relative z-10 mx-auto grid max-w-5xl grid-cols-2 gap-10 px-6 md:grid-cols-4">
         {STATS.map((s) => (
           <Stat key={s.label} {...s} />
         ))}
@@ -25,3 +28,4 @@ export default function Stats() {
     </section>
   );
 }
+// Antryon - Identificacao: indicadores numericos da empresa.

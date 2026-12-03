@@ -1,9 +1,10 @@
+// Antryon - Identificacao: botao flutuante de contato pelo WhatsApp.
 import { MessageCircle } from 'lucide-react';
 import { whatsappLink } from '../data';
 export default function WhatsAppButton() {
   return (
     <a
-      href={whatsappLink('Olá! Vim pelo site da C2MTECH e gostaria de mais informações.')}
+      href={whatsappLink('Olá! Vim pelo site da Antryon e gostaria de mais informações.')}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Falar no WhatsApp"

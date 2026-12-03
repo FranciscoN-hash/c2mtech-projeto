@@ -1,11 +1,16 @@
+// Antryon - Identificacao: rodape com redes sociais e copyright.
 import { Github, Instagram, Linkedin, Mail } from 'lucide-react';
 import { whatsappLink } from '../data';
 
+// TODO: substituir pelos perfis reais da Antryon assim que estiverem
+// disponíveis. Manter github.com/instagram.com/linkedin.com genéricos
+// aqui prejudica a credibilidade — quem clica espera cair no perfil
+// da empresa, não na home da rede.
 const SOCIALS = [
   { icon: Github, href: 'https://github.com', label: 'GitHub' },
   { icon: Instagram, href: 'https://instagram.com', label: 'Instagram' },
   { icon: Linkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
-  { icon: Mail, href: 'mailto:contato@c2mtech.com', label: 'E-mail' },
+  { icon: Mail, href: 'mailto:contato@antryon.com', label: 'E-mail' },
 ];
 
 export default function Footer() {
@@ -15,9 +20,8 @@ export default function Footer() {
         
         {/* Nova logo idêntica à do Hero */}
         <div className="flex items-center gap-2">
-          <span className="font-display text-2xl font-bold tracking-tight text-white">
-            C2M<span className="text-cyan-400">TECH</span>
-          </span>
+          <img src="/antryon/logo.png" alt="Antryon" className="h-10 w-10 object-contain" />
+          <span className="font-display text-2xl font-bold tracking-tight text-neon">Antryon</span>
         </div>
 
         {/* Lista de Redes Sociais */}
@@ -35,7 +39,7 @@ export default function Footer() {
             </a>
           ))}
           <a
-            href={whatsappLink('Olá! Vim pelo site da C2MTECH.')}
+            href={whatsappLink('Olá! Vim pelo site da Antryon.')}
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm text-white/50 transition-colors hover:text-whats"
@@ -45,8 +49,8 @@ export default function Footer() {
         </nav>
 
         {/* Copyright */}
-        <p className="text-xs text-white/40">
-          © {new Date().getFullYear()} C2MTECH. Todos os direitos reservados.
+        <p className="text-xs text-white/60">
+          © {new Date().getFullYear()} Antryon. Todos os direitos reservados.
         </p>
       </div>
     </footer>
